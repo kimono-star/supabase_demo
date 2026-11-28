@@ -46,4 +46,9 @@ def proteger() -> None:
             obtener_sesion().kill()
         except Exception as error:
             logger.error(f"ERROR 151: {error}")
-        raise web.seeother("/login")
+        raise redirigir("/login")
+
+
+def redirigir(ruta: str) -> web.HTTPError:
+    """Redirección 303 con Location relativo (funciona detrás del proxy de Codespaces)."""
+    return web.HTTPError("303 See Other", {"Location": ruta})

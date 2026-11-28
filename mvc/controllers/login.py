@@ -3,7 +3,7 @@ from typing import Any
 
 import web
 
-from mvc.controllers.sesion_web import obtener_sesion, sesion_activa
+from mvc.controllers.sesion_web import obtener_sesion, redirigir, sesion_activa
 from mvc.controllers.vistas import render
 from mvc.models.auth_user import AuthUsers
 from mvc.models.model_sesiones import ModelSesiones
@@ -17,7 +17,7 @@ class Login:
 
     def GET(self) -> Any:
         if sesion_activa():
-            raise web.seeother("/")
+            raise redirigir("/")
         return render.login("")
 
     def POST(self) -> Any:
@@ -37,7 +37,7 @@ class Login:
             sesion = obtener_sesion()
             sesion.token = token
             sesion.email = email
-            raise web.seeother("/")
+            raise redirigir("/")
         except web.HTTPError:
             raise
         except Exception as error:

@@ -2,7 +2,7 @@ import logging
 
 import web
 
-from mvc.controllers.sesion_web import obtener_sesion
+from mvc.controllers.sesion_web import obtener_sesion, redirigir
 from mvc.models.model_sesiones import ModelSesiones
 
 logger = logging.getLogger(__name__)
@@ -19,4 +19,4 @@ class CerrarSesion:
             sesion.kill()
         except Exception as error:
             logger.error(f"ERROR 161: {error}")
-        raise web.seeother("/login")
+        raise redirigir("/login")
