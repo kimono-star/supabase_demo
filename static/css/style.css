@@ -1,0 +1,75 @@
+:root {
+    --color-principal: #4f46e5;
+    --color-peligro: #dc2626;
+    --color-fondo: #f3f4f6;
+    --color-borde: #d1d5db;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-fondo);
+    color: #111827;
+    line-height: 1.5;
+}
+
+header, footer { background: var(--color-principal); color: #fff; padding: 0.75rem 1.5rem; }
+header h1 { margin: 0; font-size: 1.4rem; }
+main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    padding: 1.5rem;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+label { display: block; margin-top: 0.8rem; font-weight: 600; }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="file"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+}
+
+input[readonly] { background: var(--color-fondo); }
+
+button, .boton {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    margin-top: 1rem;
+    background: var(--color-principal);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton.secundario { background: #6b7280; }
+button.peligro { background: var(--color-peligro); }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.acciones-fila a { margin-right: 0.6rem; }
+
+.mensaje { padding: 0.7rem 1rem; border-radius: 6px; }
+.mensaje.error { background: #fee2e2; color: #991b1b; }
+.mensaje.exito { background: #dcfce7; color: #166534; }
+
+.tabla-contenedor { overflow-x: auto; margin-top: 1rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 0.6rem; border-bottom: 1px solid var(--color-borde); text-align: left; }
+thead { background: #e0e7ff; }
+
+.miniatura { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.foto-grande { display: block; max-width: 160px; max-height: 160px; object-fit: cover; border-radius: 10px; margin: 0.8rem 0; }
+.foto-grande[hidden] { display: none; }
+
+footer { text-align: center; margin-top: 2rem; }

@@ -1,0 +1,10 @@
+*.pyc
+__pycache__/
+.venv/
+.env
+node_modules
+supabase_cli/
+app.log
+sessions/
+static/fotos/*
+!static/fotos/.gitkeep

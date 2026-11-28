@@ -1,0 +1,8 @@
+$def with (texto, error=False)
+<section class="tarjeta">
+    $if error:
+        <p class="mensaje error" role="alert">$texto</p>
+    $else:
+        <p class="mensaje exito" role="status">$texto</p>
+    <a class="boton" href="/lista_contactos">Regresar a la lista de contactos</a>
+</section>

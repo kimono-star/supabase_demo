@@ -1,0 +1,10 @@
+$def with (email)
+<section class="tarjeta">
+    <h2>Bienvenido a la agenda</h2>
+    $if email:
+        <p>Sesión iniciada como <strong>$email</strong></p>
+    <nav class="acciones">
+        <a class="boton" href="/lista_contactos">Lista de contactos</a>
+        <a class="boton secundario" href="/cerrar_sesion">Cerrar sesión</a>
+    </nav>
+</section>

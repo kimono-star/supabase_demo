@@ -1,0 +1,23 @@
+$def with (contacto, id_firmado)
+<section class="tarjeta">
+    <h2>¿Seguro que deseas borrar este contacto?</h2>
+    <form id="form-borrar" method="POST" action="/borrar_contacto">
+        <input type="hidden" name="id" value="$id_firmado">
+
+        <img class="foto-grande" src="$url_foto(contacto['foto'])" alt="Foto de $contacto['nombre']">
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" value="$contacto['nombre']" readonly>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" value="$contacto['email']" readonly>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" value="$contacto['telefono']" readonly>
+
+        <div class="acciones">
+            <button type="submit" class="peligro">Borrar</button>
+            <a class="boton secundario" href="/lista_contactos">Cancelar</a>
+        </div>
+    </form>
+</section>

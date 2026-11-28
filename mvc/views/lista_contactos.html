@@ -1,0 +1,40 @@
+$def with (contactos)
+<section>
+    <h2>Contactos</h2>
+    <nav class="acciones">
+        <a class="boton" href="/insertar_contacto">Insertar contacto</a>
+        <a class="boton secundario" href="/">Inicio</a>
+        <a class="boton secundario" href="/cerrar_sesion">Cerrar sesión</a>
+    </nav>
+
+    $if contactos:
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    $for contacto in contactos:
+                        <tr>
+                            <td><img class="miniatura" src="$url_foto(contacto['foto'])" alt="Foto de $contacto['nombre']" width="50" height="50"></td>
+                            <td>$contacto['nombre']</td>
+                            <td>$contacto['email']</td>
+                            <td>$contacto['telefono']</td>
+                            <td class="acciones-fila">
+                                <a href="/ver_contacto?id=$contacto['id_firmado']">Ver</a>
+                                <a href="/actualizar_contacto?id=$contacto['id_firmado']">Actualizar</a>
+                                <a href="/borrar_contacto?id=$contacto['id_firmado']">Borrar</a>
+                            </td>
+                        </tr>
+                </tbody>
+            </table>
+        </div>
+    $else:
+        <p>No hay contactos registrados.</p>
+</section>

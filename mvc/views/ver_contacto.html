@@ -1,0 +1,14 @@
+$def with (contacto)
+<section class="tarjeta">
+    <h2>Detalle del contacto</h2>
+    <img class="foto-grande" src="$url_foto(contacto['foto'])" alt="Foto de $contacto['nombre']">
+    <dl>
+        <dt>Nombre</dt>
+        <dd>$contacto['nombre']</dd>
+        <dt>Email</dt>
+        <dd>$contacto['email']</dd>
+        <dt>Teléfono</dt>
+        <dd>$contacto['telefono']</dd>
+    </dl>
+    <a class="boton" href="/lista_contactos">Regresar a la lista de contactos</a>
+</section>
